@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz dos Animais - Selva</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#e8f5e9;
+    margin:20px;
+}
+
+h1{
+    color:#2e7d32;
+}
+
+#pontuacao{
+    font-size:22px;
+    font-weight:bold;
+    margin:10px;
+    color:#1565c0;
+}
+
+.quiz{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.pergunta{
+    background:white;
+    width:300px;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+
+.pergunta img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+button{
+    margin:5px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#43a047;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2e7d32;
+}
+
+.resultado{
+    font-weight:bold;
+    margin-top:10px;
+}
+
+#final{
+    display:none;
+    font-size:22px;
+    margin-top:20px;
+    padding:20px;
+    background:#fff8e1;
+    border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🐾 Quiz da Selva 🐾</h1>
+<p>Teste seus conhecimentos sobre animais!</p>
+
+<div id="pontuacao">Pontuação: 0</div>
+
+<div class="quiz">
+
+    <!-- MORCEGO -->
+    <div class="pergunta">
+        <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600" alt="Morcego">
+        <h3>Morcegos são cegos?</h3>
+        <button onclick="responder(this,false)">Verdadeiro</button>
+        <button onclick="responder(this,true)">Falso</button>
+        <p class="resultado"></p>
+    </div>
+
+    <!-- ABELHA -->
+    <div class="pergunta">
+        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600" alt="Abelha">
+        <h3>As abelhas ajudam na polinização?</h3>
+        <button onclick="responder(this,true)">Verdadeiro</button>
+        <button onclick="responder(this,false)">Falso</button>
+        <p class="resultado"></p>
+    </div>
+
+    <!-- CAMelo -->
+    <div class="pergunta">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600" alt="Camelo">
+        <h3>Camelos armazenam água nas corcovas?</h3>
+        <button onclick="responder(this,false)">Verdadeiro</button>
+        <button onclick="responder(this,true)">Falso</button>
+        <p class="resultado"></p>
+    </div>
+
+    <!-- PINGUIM -->
+    <div class="pergunta">
+        <img src="https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?w=600" alt="Pinguim">
+        <h3>Pinguins conseguem voar?</h3>
+        <button onclick="responder(this,false)">Verdadeiro</button>
+        <button onclick="responder(this,true)">Falso</button>
+        <p class="resultado"></p>
+    </div>
+
+    <!-- GIRAFA -->
+    <div class="pergunta">
+        <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=600" alt="Girafa">
+        <h3>A girafa é o animal terrestre mais alto?</h3>
+        <button onclick="responder(this,true)">Verdadeiro</button>
+        <button onclick="responder(this,false)">Falso</button>
+        <p class="resultado"></p>
+    </div>
+
+</div>
+
+<div id="final"></div>
+
+<script>
+let pontos = 0;
+let respondidas = 0;
+let total = 5;
+
+function responder(botao, correta){
+
+    let pergunta = botao.parentElement;
+    let resultado = pergunta.querySelector(".resultado");
+
+    if(pergunta.classList.contains("respondida")) return;
+
+    pergunta.classList.add("respondida");
+    respondidas++;
+
+    if(correta){
+        resultado.innerHTML = "✅ Correto!";
+        resultado.style.color = "green";
+        pontos++;
+    } else {
+        resultado.innerHTML = "❌ Incorreto!";
+        resultado.style.color = "red";
+    }
+
+    document.getElementById("pontuacao").innerHTML =
+        "Pontuação: " + pontos;
+
+    if(respondidas === total){
+        let final = document.getElementById("final");
+        final.style.display = "block";
+
+        if(pontos === total){
+            final.innerHTML = "🏆 Perfeito! Você domina os animais!";
+        } else if(pontos >= 3){
+            final.innerHTML = "👍 Muito bem! Você sabe bastante!";
+        } else {
+            final.innerHTML = "📚 Continue estudando e tentando!";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
